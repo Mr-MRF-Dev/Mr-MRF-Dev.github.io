@@ -1252,6 +1252,8 @@ img {
 .project-card {
   position: relative;
   min-width: 0;
+  container-type: inline-size;
+  cursor: pointer;
   overflow: hidden;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -1364,13 +1366,19 @@ img {
 }
 
 .project-details {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name action"
+    "tags action";
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.5rem;
 }
 
 .project-name {
+  grid-area: name;
+  min-width: 0;
   overflow: hidden;
   display: -webkit-box;
   font-family: "Space Grotesk", sans-serif;
@@ -1384,6 +1392,7 @@ img {
 }
 
 .project-tags {
+  grid-area: tags;
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
@@ -1404,8 +1413,10 @@ img {
 }
 
 .project-view-button {
+  grid-area: action;
   display: inline-flex;
   align-items: center;
+  align-self: end;
   justify-content: space-between;
   gap: 0.75rem;
   min-width: 6rem;
@@ -1440,13 +1451,35 @@ img {
   outline-offset: 3px;
 }
 
-.project-view-button span {
+.project-view-button > span[aria-hidden="true"] {
   font-size: 1rem;
   transition: transform var(--transition);
 }
 
-.project-view-button:hover span {
+.project-view-button:hover > span[aria-hidden="true"] {
   transform: translateX(3px);
+}
+
+@container (max-width: 360px) {
+  .project-details {
+    grid-template-areas:
+      "name action"
+      "tags action";
+    align-items: center;
+  }
+
+  .project-view-button {
+    width: 2.6rem;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    align-self: center;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .project-view-label {
+    display: none;
+  }
 }
 
 .project-dialog {

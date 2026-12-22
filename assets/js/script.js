@@ -304,7 +304,6 @@ function createProjectCard(project) {
           ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
         </div>
         <div class="project-meta">
-
           ${stars > 0 ? `<span class="project-stars">⭐ ${stars}</span>` : ""}
         </div>
       </div>
@@ -321,8 +320,10 @@ function createProjectCard(project) {
           class="project-view-button"
           type="button"
           aria-haspopup="dialog"
+          aria-label="View ${name} project details"
         >
-          View project <span aria-hidden="true">↗</span>
+          <span class="project-view-label">View project</span>
+          <span aria-hidden="true">↗</span>
         </button>
       </div>
     </div>
@@ -336,9 +337,7 @@ function createProjectCard(project) {
     },
     { once: true },
   );
-  card
-    .querySelector(".project-view-button")
-    .addEventListener("click", () => openProjectDialog(project));
+  card.addEventListener("click", () => openProjectDialog(project));
 
   return card;
 }
