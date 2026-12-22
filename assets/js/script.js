@@ -238,7 +238,7 @@ function openProjectDialog(project) {
   summary.hidden = !description;
 
   meta.replaceChildren();
-  if (project.language) meta.appendChild(createDialogChip(project.language));
+
   const stars = Number(project.stars) || 0;
   if (stars > 0) meta.appendChild(createDialogChip(`⭐ ${stars} stars`));
 
@@ -304,7 +304,7 @@ function createProjectCard(project) {
           ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
         </div>
         <div class="project-meta">
-          ${project.language ? `<span class="project-lang">${escapeHTML(project.language)}</span>` : ""}
+
           ${stars > 0 ? `<span class="project-stars">⭐ ${stars}</span>` : ""}
         </div>
       </div>
