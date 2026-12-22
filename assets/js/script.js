@@ -111,11 +111,64 @@ async function loadProjects() {
     projects.forEach((project) => {
       projectsGrid.appendChild(createProjectCard(project));
     });
+    renderProjectFilters(projects, projectsGrid);
   } catch (error) {
     console.error("❌ Error loading projects:", error);
     projectsGrid.innerHTML =
       '<p class="projects-error">Projects could not be loaded right now. Please try again later.</p>';
   }
+}
+
+// ===== Project Filters =====
+function renderProjectFilters(projects, projectsGrid) {
+  const filters = document.getElementById("projectFilters");
+  const count = document.getElementById("projectsCount");
+  if (!filters || !count) return;
+
+  const categories = [
+    ...new Set(projects.map((project) => project.category || "Other")),
+  ].sort((a, b) => a.localeCompare(b));
+  const options = [
+    { label: "All projects", type: "all", value: "all" },
+    { label: "Featured", type: "featured", value: "featured" },
+    ...categories.map((category) => ({
+      label: category,
+      type: "category",
+      value: category,
+    })),
+  ];
+
+  filters.replaceChildren();
+  options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "project-filter";
+    button.textContent = option.label;
+
+    button.setAttribute("aria-pressed", String(index === 0));
+    button.addEventListener("click", () => {
+      let visibleCount = 0;
+      projectsGrid.querySelectorAll(".project-card").forEach((card) => {
+        const matches =
+          option.type === "all" ||
+          (option.type === "featured" && card.dataset.featured === "true") ||
+          (option.type === "category" && card.dataset.category === option.value);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      filters.querySelectorAll(".project-filter").forEach((filter) => {
+        filter.setAttribute(
+          "aria-pressed",
+          String(filter === button),
+        );
+      });
+      count.textContent = `Showing ${visibleCount} of ${projects.length} projects`;
+    });
+    filters.appendChild(button);
+  });
+
+  count.textContent = `Showing ${projects.length} projects`;
 }
 
 // ===== Create Project Card Element =====
@@ -133,6 +186,8 @@ function createProjectCard(project) {
   const card = document.createElement("article");
   card.className = "project-card";
   card.dataset.size = size;
+  card.dataset.category = project.category || "Other";
+  card.dataset.featured = String(Boolean(project.featured));
   card.innerHTML = `
     <div class="project-media">
       <img
@@ -144,7 +199,10 @@ function createProjectCard(project) {
     </div>
     <div class="project-scrim" aria-hidden="true"></div>
     <div class="project-top">
-      ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
+      <div class="project-badges">
+        ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
+        <span class="project-category">${escapeHTML(project.category || "Other")}</span>
+      </div>
       <div class="project-meta">
         ${project.language ? `<span class="project-lang">${escapeHTML(project.language)}</span>` : ""}
         ${stars > 0 ? `<span class="project-stars">⭐ ${stars}</span>` : ""}

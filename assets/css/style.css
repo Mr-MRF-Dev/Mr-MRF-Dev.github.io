@@ -1132,6 +1132,54 @@ img {
   transform: translateX(4px);
 }
 
+/* ---- Project filters ---- */
+.project-filters {
+  margin: 2rem 0 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.project-filter {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-light);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 750;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.project-filter:hover {
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.project-filter[aria-pressed="true"] {
+  color: #031512;
+  border-color: var(--primary-bright);
+  background: var(--primary-bright);
+}
+
+.project-filter:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.projects-count {
+  min-height: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+  font-size: 0.76rem;
+}
+
 /* ---- Bento grid ---- */
 .projects-grid {
   display: grid;
@@ -1152,6 +1200,10 @@ img {
 }
 
 /* Grid sizing shared by the loading skeleton and real cards, driven by data-size */
+.project-card[hidden] {
+  display: none;
+}
+
 .project-card,
 .project-skeleton {
   grid-column: span 1;
@@ -1273,19 +1325,34 @@ img {
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
 .project-card:hover .project-top,
 .project-card:focus-within .project-top {
   transform: translateY(-2px);
 }
 
-.project-featured {
+.project-featured,
+.project-category {
   padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  color: #04120f;
-  background: var(--primary-bright);
+  color: #f1f5f9;
+  background: rgba(6, 10, 14, 0.62);
+  backdrop-filter: blur(8px);
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.04em;
+}
+
+.project-featured {
+  color: #04120f;
+  border-color: var(--primary-bright);
+  background: var(--primary-bright);
   text-transform: uppercase;
 }
 
@@ -1335,33 +1402,25 @@ img {
 }
 
 .project-desc {
-  margin: 0.5rem 0 0;
+  margin: 0.45rem 0 0;
   overflow: hidden;
-  opacity: 0;
-  display: none;
-  transform: translateY(0.6rem);
+  display: -webkit-box;
   color: #e2e8f0;
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.78rem;
+  line-height: 1.5;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project-tags {
-  margin-top: 0.75rem;
-  display: none;
+  margin-top: 0.6rem;
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  opacity: 0;
-  transform: translateY(0.6rem);
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  gap: 0.35rem;
+  max-height: 2.15rem;
+  overflow: hidden;
 }
 
 .project-tags .tag {
@@ -1391,22 +1450,7 @@ img {
   transform: translateY(0);
 }
 
-/* Staggered reveal: description leads, tags follow */
-.project-card:hover .project-desc,
-.project-card:focus-within .project-desc {
-  opacity: 1;
-  display: -webkit-box;
-  transform: translateY(0);
-  transition-delay: 0.03s;
-}
 
-.project-card:hover .project-tags,
-.project-card:focus-within .project-tags {
-  opacity: 1;
-  display: flex;
-  transform: translateY(0);
-  transition-delay: 0.09s;
-}
 
 .project-btn {
   padding: 0.48rem 0.7rem;
@@ -1431,26 +1475,7 @@ img {
   box-shadow: 0 10px 22px rgba(36, 199, 181, 0.28);
 }
 
-/* Compact tiles show just the title + quick links, so nothing feels cramped */
-.project-card[data-size="1x1"] .project-desc,
-.project-card[data-size="1x1"] .project-tags {
-  display: none;
-}
 
-/* Touch devices can't hover, so keep the description and tags visible up front */
-@media (hover: none) {
-  .project-desc {
-    display: -webkit-box;
-    opacity: 1;
-    transform: none;
-  }
-
-  .project-tags {
-    display: flex;
-    opacity: 1;
-    transform: none;
-  }
-}
 
 /* ================================================================
    SKILLS

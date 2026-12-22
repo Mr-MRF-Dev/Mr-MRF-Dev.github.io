@@ -1,6 +1,7 @@
 [
   {
     "name": "RL on Embedded Systems",
+    "category": "Systems",
     "description": "🏫 Implementation and evaluation of Reinforcement Learning algorithms on embedded systems, focusing on performance, resource constraints, and real-time interaction.",
     "image": "",
     "liveUrl": "",
@@ -19,6 +20,7 @@
   },
   {
     "name": "SmartCaf",
+    "category": "Web",
     "description": "🍽 SmartCaf is a conceptual software engineering (I) project focused on designing a smart cafeteria system, without any implementation.",
     "image": "https://github.com/Mr-MRF-Dev/SmartCaf-Software-Engineering-I-Project/blob/master/images/student-panel.png?raw=true",
     "liveUrl": "",
@@ -35,6 +37,7 @@
   },
   {
     "name": "Mr Minesweeper",
+    "category": "Systems",
     "description": "🧨 A terminal-based Minesweeper game written in C.",
     "image": "https://github.com/Mr-MRF-Dev/Mr-Minesweeper/blob/master/images/screenshot.png?raw=true",
     "liveUrl": "",
@@ -50,6 +53,7 @@
   },
   {
     "name": "MBTI Text Classifier",
+    "category": "AI & Data",
     "description": "👥 A machine learning project that classifies text into one of the 16 MBTI personality types based on user posts.",
     "image": "",
     "liveUrl": "",
@@ -66,6 +70,7 @@
   },
   {
     "name": "LC3 Simulator",
+    "category": "Systems",
     "description": "🖥️ An assembler and hardware simulator for the LC-3 computer architecture.",
     "image": "",
     "liveUrl": "",
@@ -83,6 +88,7 @@
   },
   {
     "name": "SmartClass",
+    "category": "Web",
     "description": "🌡 A web dashboard for monitoring and managing classroom embedded systems in real time.",
     "image": "https://github.com/Mr-MRF-Dev/SmartClass-Embedded-System-Project/blob/master/images/homepage.png?raw=true",
     "liveUrl": "",
@@ -101,6 +107,7 @@
   },
   {
     "name": "Airline Data Warehouse",
+    "category": "AI & Data",
     "description": "✈ An integrated Data Warehouse (DWH) and Business Intelligence (BI) platform for the aviation industry, built for advanced data analysis and interactive reporting.",
     "image": "",
     "liveUrl": "",
@@ -118,6 +125,7 @@
   },
   {
     "name": "NetLab Archive",
+    "category": "Systems",
     "description": "🌐 Network lab projects and exam resources built in Cisco Packet Tracer.",
     "image": "",
     "liveUrl": "",
@@ -133,9 +141,10 @@
   },
   {
     "name": "My Portfolio Website",
+    "category": "Web",
     "description": "My personal portfolio website to showcase my projects and skills.",
     "image": "https://github.com/Mr-MRF-Dev/Mr-MRF-Dev.github.io/blob/master/assets/images/image.png?raw=true",
-    "liveUrl": "#",
+    "liveUrl": "",
     "repoUrl": "https://github.com/Mr-MRF-Dev/Mr-MRF-Dev.github.io",
     "language": "JavaScript",
     "stars": 0,
@@ -149,6 +158,7 @@
   },
   {
     "name": "Angry Task",
+    "category": "Web",
     "description": "💢 Simple and Modern Angular to-do app.",
     "image": "https://github.com/Mr-MRF-Dev/Angry-Task/blob/master/images/screenshot.png?raw=true",
     "liveUrl": "https://mr-mrf-dev.github.io/Angry-Task/",
@@ -166,6 +176,7 @@
   },
   {
     "name": "ChildrenOfHeaven Frontend",
+    "category": "Web",
     "description": "Children of heaven website's project",
     "image": "",
     "liveUrl": "https://childrenofheaven.ir/",
@@ -181,6 +192,7 @@
   },
   {
     "name": "Py Screen Saver",
+    "category": "Desktop & Tools",
     "description": "🖥️ A simple Screen Saver App Made with Python.",
     "image": "https://github.com/Mr-MRF-Dev/Py-Screen-Saver/blob/master/images/screenshot.jpg?raw=true",
     "liveUrl": "",
@@ -196,6 +208,7 @@
   },
   {
     "name": "platform",
+    "category": "Web",
     "description": "The platform for management and distribution of ConnecMent tokens.",
     "image": "",
     "liveUrl": "",
@@ -212,6 +225,7 @@
   },
   {
     "name": "Chillify - Database Project",
+    "category": "AI & Data",
     "description": "A simple music player database schema, designed as a team database project.",
     "image": "https://github.com/Mr-MRF-Dev/Chillify-DataBase-Project/raw/master/diagram/diagram.png?raw=true",
     "liveUrl": "",
@@ -228,6 +242,7 @@
   },
   {
     "name": "Doctors Building",
+    "category": "Desktop & Tools",
     "description": "A fundamentals-of-programming terminal app built in C.",
     "image": "",
     "liveUrl": "",
@@ -243,6 +258,7 @@
   },
   {
     "name": "Simple Profile Card",
+    "category": "Web",
     "description": "📇 A single-page website template for showcasing your profile and links.",
     "image": "https://github.com/Mr-MRF-Dev/Simple-Profile-Card/blob/master/assets/images/simple-profile-card.png?raw=true",
     "liveUrl": "https://mr-mrf-dev.github.io/Simple-Profile-Card/",
@@ -259,6 +275,7 @@
   },
   {
     "name": "Pizza Finder",
+    "category": "Systems",
     "description": "A data structures project using a KD-tree to find the nearest pizza place.",
     "image": "https://github.com/Mr-MRF-Dev/Pizza-Finder/blob/master/images/screenshot.jpg?raw=true",
     "liveUrl": "",
@@ -275,6 +292,7 @@
   },
   {
     "name": "T Bot",
+    "category": "Desktop & Tools",
     "description": "An extensible trading bot - write your own plugins for planning trades, execute and manage them.",
     "image": "",
     "liveUrl": "",
@@ -292,6 +310,7 @@
   },
   {
     "name": "Py Bg Changer",
+    "category": "Desktop & Tools",
     "description": "🖼️ A simple cross-platform wallpaper changer made with Python.",
     "image": "",
     "liveUrl": "",

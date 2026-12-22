@@ -16,7 +16,7 @@ A modern, responsive portfolio website showcasing my skills, projects, and devel
 - **📱 Fully Responsive**: Optimized for all devices (mobile, tablet, desktop)
 - **🌓 Theme Toggle**: Dark mode by default, with a persistent light mode override
 - **🔄 GitHub Integration**: Live profile stats (projects, followers) via the GitHub API
-- **🧩 Curated Projects**: A customizable bento grid driven by `assets/data/projects.json` — no code changes needed to add, edit, resize, or reorder project cards
+- **🧩 Curated Projects**: A customizable bento grid driven by `assets/data/projects.json`, with category and featured filters and always-visible project summaries
 - **🎨 Modern UI**: Dark-first editorial design with bento layouts and ambient gradients
 - **⚡ Fast & Lightweight**: Pure vanilla JavaScript, no frameworks or build step
 - **🎯 SEO Optimized**: Semantic HTML, canonical URL, Open Graph/Twitter Card metadata, and JSON-LD
