@@ -171,15 +171,115 @@ function renderProjectFilters(projects, projectsGrid) {
   count.textContent = `Showing ${projects.length} projects`;
 }
 
+// ===== Project Details Dialog =====
+function getSafeExternalUrl(value) {
+  if (!value) return "";
+
+  try {
+    const url = new URL(value, window.location.href);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+}
+
+function createDialogChip(label) {
+  const chip = document.createElement("span");
+  chip.className = "project-dialog-chip";
+  chip.textContent = label;
+  return chip;
+}
+
+function createDialogAction(label, url, isPrimary = false) {
+  if (!url) return null;
+
+  const link = document.createElement("a");
+  link.className = `project-dialog-action${isPrimary ? " project-dialog-action-primary" : ""}`;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = label;
+  return link;
+}
+
+function openProjectDialog(project) {
+  const dialog = document.getElementById("projectDialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+
+  const name = project.name || "Untitled project";
+  const description = project.description || "";
+  const tags = Array.isArray(project.tags) ? project.tags : [];
+  const image = document.getElementById("projectDialogImage");
+  const eyebrow = document.getElementById("projectDialogEyebrow");
+  const title = document.getElementById("projectDialogTitle");
+  const summary = document.getElementById("projectDialogDescription");
+  const meta = document.getElementById("projectDialogMeta");
+  const tagSection = document.getElementById("projectDialogTagsSection");
+  const dialogTags = document.getElementById("projectDialogTags");
+  const actions = document.getElementById("projectDialogActions");
+
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = createPlaceholderImage(name);
+  };
+  image.src = project.image || createPlaceholderImage(name);
+  image.alt = `Preview of ${name}`;
+
+  eyebrow.textContent = [
+    project.featured ? "Featured" : "",
+    project.category || "Other",
+  ]
+    .filter(Boolean)
+    .join(" / ");
+  title.textContent = name;
+  summary.textContent = description;
+  summary.hidden = !description;
+
+  meta.replaceChildren();
+  if (project.language) meta.appendChild(createDialogChip(project.language));
+  const stars = Number(project.stars) || 0;
+  if (stars > 0) meta.appendChild(createDialogChip(`⭐ ${stars} stars`));
+
+  dialogTags.replaceChildren();
+  tags.forEach((tag) => {
+    dialogTags.appendChild(createDialogChip(String(tag)));
+  });
+  tagSection.hidden = tags.length === 0;
+
+  actions.replaceChildren();
+  const liveUrl =
+    project.liveUrl && project.liveUrl !== project.repoUrl
+      ? getSafeExternalUrl(project.liveUrl)
+      : "";
+  const repoUrl = getSafeExternalUrl(project.repoUrl);
+  const liveAction = createDialogAction("Open live demo", liveUrl, true);
+  const repoAction = createDialogAction(
+    "View source code",
+    repoUrl,
+    !liveUrl,
+  );
+  if (liveAction) actions.appendChild(liveAction);
+  if (repoAction) actions.appendChild(repoAction);
+
+  dialog.showModal();
+}
+
+const projectDialog = document.getElementById("projectDialog");
+document
+  .getElementById("projectDialogClose")
+  ?.addEventListener("click", () => projectDialog?.close());
+projectDialog?.addEventListener("click", (event) => {
+  if (event.target === projectDialog) projectDialog.close();
+});
+
 // ===== Create Project Card Element =====
 function createProjectCard(project) {
   const name = escapeHTML(project.name || "Untitled project");
-  const description = escapeHTML(project.description || "");
   const tags = Array.isArray(project.tags) ? project.tags : [];
   const stars = Number(project.stars) || 0;
   const size = PROJECT_SIZES.includes(project.size) ? project.size : "1x1";
-  const hasLiveUrl =
-    Boolean(project.liveUrl) && project.liveUrl !== project.repoUrl;
   const imageSrc =
     project.image || createPlaceholderImage(project.name || "Project");
 
@@ -198,33 +298,32 @@ function createProjectCard(project) {
       />
     </div>
     <div class="project-scrim" aria-hidden="true"></div>
-    <div class="project-top">
-      <div class="project-badges">
-        ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
-        <span class="project-category">${escapeHTML(project.category || "Other")}</span>
-      </div>
-      <div class="project-meta">
-        ${project.language ? `<span class="project-lang">${escapeHTML(project.language)}</span>` : ""}
-        ${stars > 0 ? `<span class="project-stars">⭐ ${stars}</span>` : ""}
-      </div>
-    </div>
     <div class="project-content">
-      <h3 class="project-name">${name}</h3>
-      ${description ? `<p class="project-desc">${description}</p>` : ""}
-      ${
-        tags.length > 0
-          ? `<div class="project-tags">${tags
-              .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
-              .join("")}</div>`
-          : ""
-      }
-      <div class="project-links">
+      <div class="project-top">
+        <div class="project-badges">
+          ${project.featured ? '<span class="project-featured">Featured</span>' : ""}
+        </div>
+        <div class="project-meta">
+          ${project.language ? `<span class="project-lang">${escapeHTML(project.language)}</span>` : ""}
+          ${stars > 0 ? `<span class="project-stars">⭐ ${stars}</span>` : ""}
+        </div>
+      </div>
+      <div class="project-details">
+        <h3 class="project-name">${name}</h3>
         ${
-          hasLiveUrl
-            ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-btn">Live Demo</a>`
+          tags.length > 0
+            ? `<div class="project-tags">${tags
+                .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
+                .join("")}</div>`
             : ""
         }
-        <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-btn">${hasLiveUrl ? "Code" : "View Code"}</a>
+        <button
+          class="project-view-button"
+          type="button"
+          aria-haspopup="dialog"
+        >
+          View project <span aria-hidden="true">↗</span>
+        </button>
       </div>
     </div>
   `;
@@ -237,6 +336,9 @@ function createProjectCard(project) {
     },
     { once: true },
   );
+  card
+    .querySelector(".project-view-button")
+    .addEventListener("click", () => openProjectDialog(project));
 
   return card;
 }

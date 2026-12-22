@@ -367,6 +367,55 @@
               aria-hidden="true"
             ></div>
           </div>
+
+          <dialog
+            class="project-dialog"
+            id="projectDialog"
+            aria-labelledby="projectDialogTitle"
+          >
+            <div class="project-dialog-panel">
+              <button
+                class="project-dialog-close"
+                id="projectDialogClose"
+                type="button"
+                aria-label="Close project details"
+              >
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <div class="project-dialog-layout">
+                <div class="project-dialog-media">
+                  <img id="projectDialogImage" alt="" />
+                </div>
+                <div class="project-dialog-content">
+                  <p class="project-dialog-eyebrow" id="projectDialogEyebrow"></p>
+                  <h2 id="projectDialogTitle"></h2>
+                  <p
+                    class="project-dialog-description"
+                    id="projectDialogDescription"
+                  ></p>
+                  <div
+                    class="project-dialog-meta"
+                    id="projectDialogMeta"
+                  ></div>
+                  <section
+                    class="project-dialog-tags-section"
+                    id="projectDialogTagsSection"
+                    aria-label="Project technologies"
+                  >
+                    <h3>Built with</h3>
+                    <div
+                      class="project-dialog-tags"
+                      id="projectDialogTags"
+                    ></div>
+                  </section>
+                  <div
+                    class="project-dialog-actions"
+                    id="projectDialogActions"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </dialog>
         </div>
       </section>
 
