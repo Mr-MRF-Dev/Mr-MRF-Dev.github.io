@@ -169,7 +169,7 @@ img {
 }
 
 .container {
-  width: min(100% - 3rem, 1180px);
+  width: min(100% - 3rem, 1440px);
   margin-inline: auto;
 }
 
@@ -264,7 +264,7 @@ img {
 }
 
 .nav-container {
-  width: min(100% - 2rem, 1180px);
+  width: min(100% - 2rem, 1440px);
   min-height: 58px;
   margin-inline: auto;
   padding: 0.45rem 0.55rem 0.45rem 0.8rem;
@@ -578,7 +578,7 @@ img {
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(100% - 3rem, 1180px);
+  width: min(100% - 3rem, 1440px);
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(360px, 0.86fr);
@@ -2363,7 +2363,7 @@ img {
 @media (max-width: 640px) {
   .container,
   .hero-content {
-    width: min(100% - 2rem, 1180px);
+    width: min(100% - 2rem, 1440px);
   }
 
   .section {
