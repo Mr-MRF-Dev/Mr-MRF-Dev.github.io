@@ -1712,6 +1712,16 @@ img {
   gap: 1rem;
 }
 
+.skills-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-light);
+  text-align: center;
+}
+
 .skill-category {
   padding: 1.7rem;
   border: 1px solid var(--border-color);

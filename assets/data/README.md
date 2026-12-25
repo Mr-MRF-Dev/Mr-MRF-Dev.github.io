@@ -1,4 +1,6 @@
-# Projects data
+# Portfolio data
+
+## Projects
 
 `projects.json` drives the **Projects** section on the homepage. Edit it directly — no build step, no code changes needed. The site re-reads this file on every page load.
 
@@ -33,3 +35,18 @@ Order in the JSON array is the order cards are placed into the grid (the grid us
 ## Adding a project
 
 Copy an existing entry, update the fields, and save. There's no cap on how many projects you can list, but keeping it to your best/most representative work usually makes for a stronger "Selected work" section than showing everything.
+
+## Skills
+
+`skills.json` drives the **Skills** section. Add or edit categories and their skill proficiencies in the JSON file; no HTML or JavaScript changes are needed.
+
+Each entry in the top-level array represents one category:
+
+| Field      | Type   | Required | Notes |
+| ---------- | ------ | -------- | ----- |
+| `icon`     | string | no       | Short label displayed in the category icon (e.g. `FE`). Defaults to `SK`. |
+| `subtitle` | string | no       | Small category label above the title. |
+| `title`    | string | no       | Category heading. Defaults to `Skills`. |
+| `skills`   | array  | yes      | Skill entries displayed in the category card. |
+
+Each object in `skills` has a `name` string and a `proficiency` number from `0` to `100`. Values outside that range are clamped when displayed. The percentage is shown next to the skill and controls the animated progress bar.

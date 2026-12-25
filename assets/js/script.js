@@ -4,6 +4,8 @@ const GITHUB_API_BASE = "https://api.github.com";
 
 // ===== Supported Bento Grid Sizes =====
 const PROJECT_SIZES = ["1x1", "2x1", "1x2", "2x2"];
+let skillsSectionVisible = false;
+let skillsProgressAnimated = false;
 
 // ===== Utility: Escape HTML to prevent markup injection =====
 function escapeHTML(value) {
@@ -117,6 +119,125 @@ async function loadProjects() {
     projectsGrid.innerHTML =
       '<p class="projects-error">Projects could not be loaded right now. Please try again later.</p>';
   }
+}
+
+// ===== Load Skill Categories from skills.json =====
+async function loadSkills() {
+  const skillsContent = document.getElementById("skillsContent");
+  if (!skillsContent) return;
+
+  try {
+    const response = await fetch("assets/data/skills.json");
+    if (!response.ok) throw new Error("Failed to fetch skills.json");
+    const categories = await response.json();
+    const validCategories = Array.isArray(categories)
+      ? categories.filter(
+          (category) =>
+            category &&
+            typeof category === "object" &&
+            Array.isArray(category.skills),
+        )
+      : [];
+
+    if (validCategories.length === 0) {
+      showSkillsMessage("No skills to show yet.");
+      return;
+    }
+
+    skillsContent.replaceChildren(
+      ...validCategories.map((category) => createSkillCategory(category)),
+    );
+    if (skillsSectionVisible) animateSkillProgress();
+  } catch (error) {
+    console.error("❌ Error loading skills:", error);
+    showSkillsMessage(
+      "Skills could not be loaded right now. Please try again later.",
+      true,
+    );
+  }
+}
+
+function showSkillsMessage(message, isError = false) {
+  const skillsContent = document.getElementById("skillsContent");
+  if (!skillsContent) return;
+
+  const status = document.createElement("p");
+  status.className = `skills-status${isError ? " skills-error" : ""}`;
+  status.setAttribute("role", isError ? "alert" : "status");
+  status.textContent = message;
+  skillsContent.replaceChildren(status);
+}
+
+function createSkillCategory(category) {
+  const article = document.createElement("article");
+  article.className = "skill-category";
+
+  const header = document.createElement("div");
+  header.className = "skill-card-head";
+  const icon = document.createElement("span");
+  icon.className = "skill-icon";
+  icon.textContent = String(category.icon || "SK");
+  const heading = document.createElement("div");
+  const subtitle = document.createElement("span");
+  subtitle.textContent = String(category.subtitle || "");
+  const title = document.createElement("h3");
+  title.textContent = String(category.title || "Skills");
+  heading.append(subtitle, title);
+  header.append(icon, heading);
+
+  const list = document.createElement("div");
+  list.className = "skill-list";
+  category.skills.forEach((skill) => {
+    if (!skill || typeof skill !== "object") return;
+
+    const name = String(skill.name || "Unnamed skill");
+    const rawProficiency = Number(skill.proficiency);
+    const proficiency = Number.isFinite(rawProficiency)
+      ? Math.max(0, Math.min(100, rawProficiency))
+      : 0;
+    const item = document.createElement("div");
+    item.className = "skill-item";
+
+    const skillHeader = document.createElement("div");
+    skillHeader.className = "skill-header";
+    const skillName = document.createElement("span");
+    skillName.textContent = name;
+    const percent = document.createElement("span");
+    percent.className = "skill-percent";
+    percent.textContent = `${proficiency}%`;
+    skillHeader.append(skillName, percent);
+
+    const bar = document.createElement("div");
+    bar.className = "skill-bar";
+    const progress = document.createElement("div");
+    progress.className = "skill-progress";
+    progress.dataset.progress = String(proficiency);
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", `${name} proficiency`);
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", "100");
+    progress.setAttribute("aria-valuenow", String(proficiency));
+    bar.appendChild(progress);
+
+    item.append(skillHeader, bar);
+    list.appendChild(item);
+  });
+
+  article.append(header, list);
+  return article;
+}
+
+function animateSkillProgress() {
+  const bars = document.querySelectorAll(".skill-progress");
+  if (skillsProgressAnimated || bars.length === 0) return;
+
+  skillsProgressAnimated = true;
+  bars.forEach((bar) => {
+    const progress = bar.dataset.progress;
+    setTimeout(() => {
+      bar.style.width = `${progress}%`;
+    }, 200);
+  });
 }
 
 // ===== Project Filters =====
@@ -445,9 +566,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Set current year in footer
   document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-  // Load live profile stats and curated projects
+  // Load live profile stats, curated projects, and skill categories
   fetchProfileStats();
   loadProjects();
+  loadSkills();
   setTimeout(typeEffect, 1000);
 });
 
@@ -546,14 +668,10 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.style.opacity = "1";
       entry.target.style.transform = "translateY(0)";
 
-      // Animate skill bars when skills section is visible
+      // Animate skill bars once both the section and its JSON content are ready
       if (entry.target.classList.contains("skills")) {
-        document.querySelectorAll(".skill-progress").forEach((bar) => {
-          const progress = bar.getAttribute("data-progress");
-          setTimeout(() => {
-            bar.style.width = progress + "%";
-          }, 200);
-        });
+        skillsSectionVisible = true;
+        animateSkillProgress();
       }
 
       observer.unobserve(entry.target);

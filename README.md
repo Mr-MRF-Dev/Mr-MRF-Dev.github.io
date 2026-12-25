@@ -44,8 +44,9 @@ A modern, responsive portfolio website showcasing my skills, projects, and devel
 │   ├── js/
 │   │   └── script.js       # Main JavaScript
 │   ├── data/
-│   │   ├── projects.json   # Curated project data (see assets/data/README.md)
-│   │   └── README.md       # Schema docs for projects.json
+│   │   ├── projects.json   # Curated project data
+│   │   ├── skills.json     # Skills and proficiency data
+│   │   └── README.md       # Data schema documentation
 │   ├── images/              # Profile images
 │   └── favicon/             # Favicon files
 ├── LICENSE
@@ -57,7 +58,7 @@ A modern, responsive portfolio website showcasing my skills, projects, and devel
 1. **Hero**: Editorial introduction with typing animation and clear calls to action
 2. **About**: Bento-grid background with live GitHub stats (Projects, Followers)
 3. **Projects**: A curated, customizable bento grid (see `assets/data/projects.json`), with a link out to the full [GitHub Stars list](https://github.com/stars/Mr-MRF-Dev/lists/my-projects)
-4. **Skills**: Technical proficiencies across Frontend, Backend, and Tools
+4. **Skills**: Editable categories and proficiencies loaded from `assets/data/skills.json`
 5. **Process**: Discover, Build, and Refine workflow
 6. **Contact**: Collaboration call to action with social and email links
 7. **Footer**: Brand summary and copyright

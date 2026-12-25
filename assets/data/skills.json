@@ -1,0 +1,35 @@
+[
+  {
+    "icon": "FE",
+    "subtitle": "Interface",
+    "title": "Frontend",
+    "skills": [
+      { "name": "React & Next.js", "proficiency": 90 },
+      { "name": "TypeScript", "proficiency": 92 },
+      { "name": "Angular", "proficiency": 85 },
+      { "name": "Tailwind & shadcn/ui", "proficiency": 88 }
+    ]
+  },
+  {
+    "icon": "BE",
+    "subtitle": "Systems",
+    "title": "Backend",
+    "skills": [
+      { "name": "ASP.NET Core", "proficiency": 88 },
+      { "name": "Express.js & Node.js", "proficiency": 85 },
+      { "name": "PostgreSQL & SQL", "proficiency": 87 },
+      { "name": "RESTful APIs", "proficiency": 85 }
+    ]
+  },
+  {
+    "icon": "DX",
+    "subtitle": "Workflow",
+    "title": "Tools",
+    "skills": [
+      { "name": "Git & GitHub", "proficiency": 95 },
+      { "name": "Docker & Containers", "proficiency": 78 },
+      { "name": "C/C++ & Python", "proficiency": 80 },
+      { "name": "Algorithms & Architecture", "proficiency": 90 }
+    ]
+  }
+]
