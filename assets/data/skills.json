@@ -3,33 +3,96 @@
     "icon": "FE",
     "subtitle": "Interface",
     "title": "Frontend",
+    "description": "Interfaces, component systems, and browser applications.",
     "skills": [
-      { "name": "React & Next.js", "proficiency": 90 },
-      { "name": "TypeScript", "proficiency": 92 },
-      { "name": "Angular", "proficiency": 85 },
-      { "name": "Tailwind & shadcn/ui", "proficiency": 88 }
+      {
+        "name": "React & Next.js",
+        "mark": "R/N",
+        "description": "Component-driven interfaces and full-stack web apps.",
+        "proficiency": 90
+      },
+      {
+        "name": "TypeScript",
+        "mark": "TS",
+        "description": "Typed JavaScript for clearer, maintainable applications.",
+        "proficiency": 92
+      },
+      {
+        "name": "Angular",
+        "mark": "ANG",
+        "description": "Structured single-page apps built with a component framework.",
+        "proficiency": 85
+      },
+      {
+        "name": "Tailwind & shadcn/ui",
+        "mark": "TW",
+        "description": "Utility-first styling and reusable interface components.",
+        "proficiency": 88
+      }
     ]
   },
   {
     "icon": "BE",
     "subtitle": "Systems",
     "title": "Backend",
+    "description": "Application services, API design, and relational data.",
     "skills": [
-      { "name": "ASP.NET Core", "proficiency": 88 },
-      { "name": "Express.js & Node.js", "proficiency": 85 },
-      { "name": "PostgreSQL & SQL", "proficiency": 87 },
-      { "name": "RESTful APIs", "proficiency": 85 }
+      {
+        "name": "ASP.NET Core",
+        "mark": ".NET",
+        "description": "Cross-platform web applications and API services.",
+        "proficiency": 88
+      },
+      {
+        "name": "Express.js & Node.js",
+        "mark": "JS",
+        "description": "JavaScript backends, routing, and API endpoints.",
+        "proficiency": 85
+      },
+      {
+        "name": "PostgreSQL & SQL",
+        "mark": "SQL",
+        "description": "Relational data modeling, queries, and persistence.",
+        "proficiency": 87
+      },
+      {
+        "name": "RESTful APIs",
+        "mark": "API",
+        "description": "Resource-oriented endpoints and client-server contracts.",
+        "proficiency": 85
+      }
     ]
   },
   {
     "icon": "DX",
     "subtitle": "Workflow",
     "title": "Tools",
+    "description": "Development workflow, containers, and core programming.",
     "skills": [
-      { "name": "Git & GitHub", "proficiency": 95 },
-      { "name": "Docker & Containers", "proficiency": 78 },
-      { "name": "C/C++ & Python", "proficiency": 80 },
-      { "name": "Algorithms & Architecture", "proficiency": 90 }
+      {
+        "name": "Git & GitHub",
+        "mark": "Git",
+        "description": "Version control, branching, and collaboration.",
+        "proficiency": 95
+      },
+      {
+        "name": "Docker & Containers",
+        "mark": "DKR",
+        "description": "Reproducible environments and containerized apps.",
+        "proficiency": 78
+      },
+      {
+        "name": "C/C++ & Python",
+        "mark": "C/P",
+        "description": "General-purpose programming, scripting, and systems work.",
+        "proficiency": 80
+      },
+      {
+        "name": "Algorithms & Architecture",
+        "mark": "A/A",
+        "description": "Problem-solving, decomposition, and software structure.",
+        "proficiency": 90
+      }
     ]
   }
 ]

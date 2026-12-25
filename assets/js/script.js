@@ -4,8 +4,6 @@ const GITHUB_API_BASE = "https://api.github.com";
 
 // ===== Supported Bento Grid Sizes =====
 const PROJECT_SIZES = ["1x1", "2x1", "1x2", "2x2"];
-let skillsSectionVisible = false;
-let skillsProgressAnimated = false;
 
 // ===== Utility: Escape HTML to prevent markup injection =====
 function escapeHTML(value) {
@@ -144,10 +142,7 @@ async function loadSkills() {
       return;
     }
 
-    skillsContent.replaceChildren(
-      ...validCategories.map((category) => createSkillCategory(category)),
-    );
-    if (skillsSectionVisible) animateSkillProgress();
+    skillsContent.replaceChildren(createSkillExplorer(validCategories));
   } catch (error) {
     console.error("❌ Error loading skills:", error);
     showSkillsMessage(
@@ -168,76 +163,118 @@ function showSkillsMessage(message, isError = false) {
   skillsContent.replaceChildren(status);
 }
 
-function createSkillCategory(category) {
-  const article = document.createElement("article");
-  article.className = "skill-category";
+function createSkillExplorer(categories) {
+  const groups = document.createElement("div");
+  groups.className = "skill-groups";
+  categories.forEach((category, index) => {
+    groups.appendChild(createSkillCategory(category, index));
+  });
+  return groups;
+}
+
+function createSkillCategory(category, index) {
+  const skills = category.skills.filter(
+    (skill) => skill && typeof skill === "object",
+  );
+  const section = document.createElement("section");
+  section.className = "skill-category";
 
   const header = document.createElement("div");
-  header.className = "skill-card-head";
+  header.className = "skill-category-header";
   const icon = document.createElement("span");
-  icon.className = "skill-icon";
+  icon.className = "skill-category-icon";
   icon.textContent = String(category.icon || "SK");
+  icon.setAttribute("aria-hidden", "true");
+
   const heading = document.createElement("div");
+  heading.className = "skill-category-heading";
   const subtitle = document.createElement("span");
-  subtitle.textContent = String(category.subtitle || "");
+  subtitle.textContent = `${String(index + 1).padStart(2, "0")} / ${String(category.subtitle || "Capabilities")}`;
   const title = document.createElement("h3");
   title.textContent = String(category.title || "Skills");
   heading.append(subtitle, title);
-  header.append(icon, heading);
+
+  const count = document.createElement("span");
+  count.className = "skill-category-count";
+  count.textContent = String(skills.length).padStart(2, "0");
 
   const list = document.createElement("div");
   list.className = "skill-list";
-  category.skills.forEach((skill) => {
-    if (!skill || typeof skill !== "object") return;
+  list.id = `skill-list-${index + 1}`;
+  skills.forEach((skill) => list.appendChild(createSkillItem(skill)));
 
-    const name = String(skill.name || "Unnamed skill");
-    const rawProficiency = Number(skill.proficiency);
-    const proficiency = Number.isFinite(rawProficiency)
-      ? Math.max(0, Math.min(100, rawProficiency))
-      : 0;
-    const item = document.createElement("div");
-    item.className = "skill-item";
+  const toggle = document.createElement("button");
+  toggle.className = "skill-category-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", list.id);
+  const categoryTitle = String(category.title || "skills");
+  toggle.setAttribute("aria-label", `Show details for ${categoryTitle}`);
+  toggle.textContent = "+";
+  header.append(icon, heading, count, toggle);
 
-    const skillHeader = document.createElement("div");
-    skillHeader.className = "skill-header";
-    const skillName = document.createElement("span");
-    skillName.textContent = name;
-    const percent = document.createElement("span");
-    percent.className = "skill-percent";
-    percent.textContent = `${proficiency}%`;
-    skillHeader.append(skillName, percent);
-
-    const bar = document.createElement("div");
-    bar.className = "skill-bar";
-    const progress = document.createElement("div");
-    progress.className = "skill-progress";
-    progress.dataset.progress = String(proficiency);
-    progress.setAttribute("role", "progressbar");
-    progress.setAttribute("aria-label", `${name} proficiency`);
-    progress.setAttribute("aria-valuemin", "0");
-    progress.setAttribute("aria-valuemax", "100");
-    progress.setAttribute("aria-valuenow", String(proficiency));
-    bar.appendChild(progress);
-
-    item.append(skillHeader, bar);
-    list.appendChild(item);
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.setAttribute(
+      "aria-label",
+      `${expanded ? "Hide" : "Show"} details for ${categoryTitle}`,
+    );
+    toggle.textContent = expanded ? "−" : "+";
+    list.querySelectorAll(".skill-description").forEach((description) => {
+      description.hidden = !expanded;
+    });
   });
 
-  article.append(header, list);
-  return article;
+  const descriptionText = String(category.description || "");
+  if (descriptionText) {
+    const description = document.createElement("p");
+    description.className = "skill-category-description";
+    description.textContent = descriptionText;
+    section.append(header, description, list);
+  } else {
+    section.append(header, list);
+  }
+  return section;
 }
 
-function animateSkillProgress() {
-  const bars = document.querySelectorAll(".skill-progress");
-  if (skillsProgressAnimated || bars.length === 0) return;
+function createSkillItem(skill) {
+  const name = String(skill.name || "Unnamed skill");
+  const rawProficiency = Number(skill.proficiency);
+  const proficiency = Number.isFinite(rawProficiency)
+    ? Math.max(0, Math.min(100, rawProficiency))
+    : 0;
+  const item = document.createElement("article");
+  item.className = "skill-item";
 
-  skillsProgressAnimated = true;
-  bars.forEach((bar) => {
-    const progress = bar.dataset.progress;
-    setTimeout(() => {
-      bar.style.width = `${progress}%`;
-    }, 200);
-  });
+  const mark = document.createElement("span");
+  mark.className = "skill-mark";
+  mark.textContent = String(skill.mark || name.slice(0, 2)).toUpperCase();
+  mark.setAttribute("aria-hidden", "true");
+  const info = document.createElement("div");
+  info.className = "skill-info";
+
+  const header = document.createElement("div");
+  header.className = "skill-header";
+  const skillName = document.createElement("h4");
+  skillName.textContent = name;
+  const percent = document.createElement("span");
+  percent.className = "skill-percent";
+  percent.textContent = `${proficiency}%`;
+  header.append(skillName, percent);
+  info.appendChild(header);
+
+  const descriptionText = String(skill.description || "");
+  if (descriptionText) {
+    const description = document.createElement("p");
+    description.className = "skill-description";
+    description.textContent = descriptionText;
+    description.hidden = true;
+    info.appendChild(description);
+  }
+
+  item.append(mark, info);
+  return item;
 }
 
 // ===== Project Filters =====
@@ -668,11 +705,6 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.style.opacity = "1";
       entry.target.style.transform = "translateY(0)";
 
-      // Animate skill bars once both the section and its JSON content are ready
-      if (entry.target.classList.contains("skills")) {
-        skillsSectionVisible = true;
-        animateSkillProgress();
-      }
 
       observer.unobserve(entry.target);
     }

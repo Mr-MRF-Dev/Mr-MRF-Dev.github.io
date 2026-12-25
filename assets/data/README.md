@@ -38,15 +38,16 @@ Copy an existing entry, update the fields, and save. There's no cap on how many 
 
 ## Skills
 
-`skills.json` drives the **Skills** section. Add or edit categories and their skill proficiencies in the JSON file; no HTML or JavaScript changes are needed.
+`skills.json` drives the **Skills** section. Add or edit categories and their skill details in the JSON file; no HTML or JavaScript changes are needed. All categories appear together in a responsive grid. Skill descriptions start hidden; use the plus button in a category heading to reveal or hide that category's details.
 
 Each entry in the top-level array represents one category:
 
 | Field      | Type   | Required | Notes |
 | ---------- | ------ | -------- | ----- |
-| `icon`     | string | no       | Short label displayed in the category icon (e.g. `FE`). Defaults to `SK`. |
-| `subtitle` | string | no       | Small category label above the title. |
-| `title`    | string | no       | Category heading. Defaults to `Skills`. |
-| `skills`   | array  | yes      | Skill entries displayed in the category card. |
+| `icon`        | string | no       | Short label displayed beside the category heading (e.g. `FE`). Defaults to `SK`. |
+| `subtitle`    | string | no       | Small category label above the title. |
+| `title`       | string | no       | Category heading. Defaults to `Skills`. |
+| `description` | string | no       | Short summary of the category focus. |
+| `skills`      | array  | yes      | Skill entries displayed in the category list. |
 
-Each object in `skills` has a `name` string and a `proficiency` number from `0` to `100`. Values outside that range are clamped when displayed. The percentage is shown next to the skill and controls the animated progress bar.
+Each object in `skills` has a `name` string, optional `mark` and `description`, and a `proficiency` number from `0` to `100`. The mark is a short decorative label beside the skill name. Values outside that range are clamped when displayed. The description adds context below the skill name; the percentage appears as a compact score badge.

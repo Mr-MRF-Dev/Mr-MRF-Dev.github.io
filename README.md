@@ -65,7 +65,7 @@ A modern, responsive portfolio website showcasing my skills, projects, and devel
 
 ## 🎯 Performance Features
 
-- Intersection Observer for scroll and skill animations
+- Intersection Observer for section reveal animations
 - Lazy-loaded, asynchronously decoded project images
 - Loading skeletons while project and stats data is fetched
 - Dark mode by default, rendered before first paint to prevent color flashing
