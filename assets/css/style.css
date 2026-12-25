@@ -496,15 +496,15 @@ img {
 }
 
 .button-ghost {
-  color: #dfe7ef;
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+  border-color: var(--border-strong);
+  background: var(--hero-surface);
 }
 
 .button-ghost:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+  background: var(--bg-soft);
   transform: translateY(-3px);
 }
 
@@ -1091,7 +1091,7 @@ img {
   background: var(--bg-light);
 }
 
-/* ---- Heading row: title/subtitle on the left, CTA link on the right ---- */
+/* ---- Projects heading ---- */
 .section-heading-row {
   display: flex;
   flex-wrap: wrap;
@@ -1105,12 +1105,22 @@ img {
   margin-bottom: 0;
 }
 
+.project-filter-row {
+  margin: 2rem 0 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
 .section-heading-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-bottom: 0.35rem;
+  min-height: 40px;
   flex-shrink: 0;
+  align-self: center;
+  margin-left: auto;
   color: var(--text-dark);
   font-size: 0.85rem;
   font-weight: 800;
@@ -1134,8 +1144,8 @@ img {
 
 /* ---- Project filters ---- */
 .project-filters {
-  margin: 2rem 0 0.65rem;
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   gap: 0.55rem;
 }
